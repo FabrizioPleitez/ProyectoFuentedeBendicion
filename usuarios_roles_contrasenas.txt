@@ -1,0 +1,18 @@
+IGLESIA FUENTE DE BENDICIÓN — ACCESOS INICIALES
+
+Encargado de la Iglesia (acceso principal)
+Correo: encargado2026@fuentebendicion.local
+Contraseña inicial: RPYhm38uqAkoe182CKzAlJeTyz3xUNCY
+Rol: Encargado de la Iglesia
+
+Administrador de Finanzas y Miembros
+Correo: administrador2026@fuentebendicion.local
+Contraseña inicial: jFw9KRx8XuKRyFEqYMJYqpZGGYC0ck2H
+Rol: Administrador de Finanzas y Miembros
+
+Miembro de la Iglesia (consulta de transparencia)
+Correo: miembro2026@fuentebendicion.local
+Contraseña inicial: 1jRCwRvu5p58RtG25oSF6LEDnGVY12RG
+Rol: Miembro de la Iglesia
+
+Las contraseñas se guardan cifradas (hash) en MySQL. Cada persona puede cambiarlas después de iniciar sesión desde «Mi contraseña».
