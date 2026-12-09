@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
@@ -22,7 +23,7 @@ class AuthenticatedSessionController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::attempt($credentials + ['activo' => true], $request->boolean('remember'))) {
             return back()
                 ->withErrors([
                     'email' => 'El correo o la contraseña no son correctos.',
@@ -31,8 +32,9 @@ class AuthenticatedSessionController extends Controller
         }
 
         $request->session()->regenerate();
+        DB::table('users')->where('id', $request->user()->id)->update(['ultimo_acceso' => now()]);
 
-        return redirect()->intended(route('miembros.index'));
+        return redirect()->route($request->user()->hasPermission('dashboard.view') ? 'dashboard' : 'transparencia');
     }
 
     public function destroy(Request $request): RedirectResponse

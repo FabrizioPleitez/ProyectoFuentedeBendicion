@@ -213,6 +213,8 @@
             </div>
 
             <nav class="nav-links" aria-label="Navegación principal">
+                <a href="{{ route('dashboard') }}">Resumen</a>
+                <a href="{{ route('finanzas.modulos') }}">Módulos</a>
                 <a href="{{ route('miembros.index') }}">Miembros</a>
                 <a href="{{ route('ingresos.index') }}">Ingresos</a>
                 <a href="{{ route('egresos.index') }}" aria-current="page">Egresos</a>
@@ -279,6 +281,8 @@
                                     name="categoria"
                                     value="{{ old('categoria') }}"
                                     maxlength="80"
+                                    pattern="[\p{L} ]+"
+                                    title="Usa solo letras y espacios"
                                     placeholder="Ej. Servicios, materiales"
                                     required
                                     @error('categoria') aria-invalid="true" @enderror
@@ -324,6 +328,8 @@
                                     name="beneficiario"
                                     value="{{ old('beneficiario') }}"
                                     maxlength="150"
+                                    pattern="[\p{L} ]+"
+                                    title="Usa solo letras y espacios"
                                     placeholder="Persona o proveedor"
                                     @error('beneficiario') aria-invalid="true" @enderror
                                 >
@@ -372,3 +378,4 @@
     </div>
 </body>
 </html>
+

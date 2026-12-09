@@ -247,6 +247,8 @@
             </div>
 
             <nav class="nav-links" aria-label="Navegación principal">
+                <a href="{{ route('dashboard') }}">Resumen</a>
+                <a href="{{ route('finanzas.modulos') }}">Módulos</a>
                 <a href="{{ route('miembros.index') }}">Miembros</a>
                 <a href="{{ route('ingresos.index') }}">Ingresos</a>
                 <a href="{{ route('egresos.index') }}" aria-current="page">Egresos</a>

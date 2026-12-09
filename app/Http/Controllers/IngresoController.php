@@ -60,7 +60,7 @@ class IngresoController extends Controller
         $datos = $request->validate([
             'tipo' => ['required', Rule::in(array_keys(Ingreso::TIPOS))],
             'fecha' => ['required', 'date'],
-            'monto' => ['required', 'numeric', 'gt:0', 'max:9999999999.99'],
+            'monto' => ['required', 'regex:/^[0-9]+(\.[0-9]{1,2})?$/', 'numeric', 'gt:0', 'max:9999999999.99'],
             'metodo_pago' => ['required', Rule::in(array_keys(Ingreso::METODOS_PAGO))],
             'miembro_id' => [
                 'nullable',
@@ -77,6 +77,7 @@ class IngresoController extends Controller
             'miembro_id.required_if' => 'Selecciona el miembro para registrar este diezmo.',
             'miembro_id.exists' => 'El miembro seleccionado no está activo.',
             'motivo_culto.required_if' => 'Indica el motivo del culto especial.',
+            'monto.regex' => 'Ingresa solo números y, si hace falta, hasta dos decimales.',
         ]);
 
         $esDiezmo = in_array($datos['tipo'], ['diezmo_mensual', 'diezmo_negocio'], true);
@@ -139,3 +140,5 @@ class IngresoController extends Controller
             ->with('success', 'Ingreso anulado; el registro se conservó en el historial.');
     }
 }
+
+

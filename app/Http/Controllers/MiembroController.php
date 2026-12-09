@@ -65,13 +65,17 @@ class MiembroController extends Controller
     private function validatedData(Request $request): array
     {
         $datos = $request->validate([
-            'nombres' => ['required', 'string', 'max:100'],
-            'apellidos' => ['required', 'string', 'max:100'],
-            'telefono' => ['nullable', 'string', 'max:30'],
+            'nombres' => ['required', 'string', 'max:100', 'regex:/^[\pL ]+$/u'],
+            'apellidos' => ['required', 'string', 'max:100', 'regex:/^[\pL ]+$/u'],
+            'telefono' => ['nullable', 'regex:/^[0-9]{8,15}$/'],
             'fecha_ingreso' => ['required', 'date'],
             'tiene_ingreso_mensual' => ['sometimes', 'boolean'],
             'tiene_negocio' => ['sometimes', 'boolean'],
             'tiene_pacto' => ['sometimes', 'boolean'],
+        ], [
+            'nombres.regex' => 'Escribe solo letras y espacios en los nombres.',
+            'apellidos.regex' => 'Escribe solo letras y espacios en los apellidos.',
+            'telefono.regex' => 'El teléfono debe tener entre 8 y 15 dígitos, sin espacios ni guiones.',
         ]);
 
         foreach ([
@@ -85,3 +89,7 @@ class MiembroController extends Controller
         return $datos;
     }
 }
+
+
+
+

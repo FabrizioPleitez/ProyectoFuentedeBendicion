@@ -31,10 +31,10 @@ class EgresoController extends Controller
         $datos = $request->validate(
             [
                 'fecha' => ['required', 'date'],
-                'categoria' => ['required', 'string', 'max:80'],
-                'monto' => ['required', 'numeric', 'gt:0', 'max:9999999999.99'],
+                'categoria' => ['required', 'string', 'max:80', 'regex:/^[\pL ]+$/u'],
+                'monto' => ['required', 'regex:/^[0-9]+(\.[0-9]{1,2})?$/', 'numeric', 'gt:0', 'max:9999999999.99'],
                 'descripcion' => ['required', 'string', 'max:500'],
-                'beneficiario' => ['nullable', 'string', 'max:150'],
+                'beneficiario' => ['nullable', 'string', 'max:150', 'regex:/^[\pL ]+$/u'],
                 'metodo_pago' => [
                     'required',
                     Rule::in(['efectivo', 'transferencia', 'deposito', 'cheque']),
@@ -47,6 +47,9 @@ class EgresoController extends Controller
                 'monto.gt' => 'El monto debe ser mayor que cero.',
                 'descripcion.required' => 'Escribe una descripción.',
                 'metodo_pago.required' => 'Selecciona el método de pago.',
+                'categoria.regex' => 'Escribe solo letras y espacios en la categoría.',
+                'beneficiario.regex' => 'Escribe solo letras y espacios en el beneficiario.',
+                'monto.regex' => 'Ingresa solo números y, si hace falta, hasta dos decimales.',
             ]
         );
 
@@ -83,3 +86,4 @@ class EgresoController extends Controller
             ->with('success', 'Egreso anulado; el registro se conservó en el historial.');
     }
 }
+

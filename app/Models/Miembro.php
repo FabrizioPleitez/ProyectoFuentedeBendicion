@@ -32,9 +32,4 @@ class Miembro extends Model
     {
         return $this->hasMany(Ingreso::class);
     }
-
-    public function pactos(): HasMany
-    {
-        return $this->hasMany(PactoMeta::class);
-    }
 }

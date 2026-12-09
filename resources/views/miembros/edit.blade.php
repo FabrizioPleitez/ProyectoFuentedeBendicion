@@ -87,6 +87,8 @@
                 name="nombres"
                 value="{{ old('nombres', $miembro->nombres) }}"
                 maxlength="100"
+                pattern="[\p{L} ]+"
+                title="Usa solo letras y espacios"
                 required
             >
 
@@ -97,16 +99,21 @@
                 name="apellidos"
                 value="{{ old('apellidos', $miembro->apellidos) }}"
                 maxlength="100"
+                pattern="[\p{L} ]+"
+                title="Usa solo letras y espacios"
                 required
             >
 
             <label for="telefono">Teléfono</label>
             <input
-                type="text"
+                type="tel"
                 id="telefono"
                 name="telefono"
-                value="{{ old('telefono', $miembro->telefono) }}"
-                maxlength="30"
+                value="{{ old('telefono', preg_replace('/[^0-9]/', '', (string) $miembro->telefono)) }}"
+                maxlength="15"
+                minlength="8"
+                pattern="[0-9]{8,15}"
+                inputmode="numeric"
             >
 
             <label for="fecha_ingreso">Fecha de ingreso</label>
@@ -157,3 +164,7 @@
     </main>
 </body>
 </html>
+
+
+
+

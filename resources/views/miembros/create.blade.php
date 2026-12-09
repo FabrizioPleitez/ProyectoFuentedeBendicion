@@ -309,6 +309,8 @@
                                 name="nombres"
                                 value="{{ old('nombres') }}"
                                 maxlength="100"
+                                pattern="[\p{L} ]+"
+                                title="Usa solo letras y espacios"
                                 autocomplete="given-name"
                                 placeholder="Ej. Ana Lucía"
                                 @error('nombres') aria-invalid="true" @enderror
@@ -325,6 +327,8 @@
                                 name="apellidos"
                                 value="{{ old('apellidos') }}"
                                 maxlength="100"
+                                pattern="[\p{L} ]+"
+                                title="Usa solo letras y espacios"
                                 autocomplete="family-name"
                                 placeholder="Ej. Mejía"
                                 @error('apellidos') aria-invalid="true" @enderror
@@ -340,10 +344,12 @@
                                 id="telefono"
                                 name="telefono"
                                 value="{{ old('telefono') }}"
-                                maxlength="30"
+                                maxlength="15"
+                                minlength="8"
+                                pattern="[0-9]{8,15}"
                                 autocomplete="tel"
-                                inputmode="tel"
-                                placeholder="Ej. 9876-1020"
+                                inputmode="numeric"
+                                placeholder="Ej. 98761020"
                                 @error('telefono') aria-invalid="true" @enderror
                             >
                             <p class="field-hint">Puedes dejar este dato en blanco.</p>
@@ -440,3 +446,5 @@
     </div>
 </body>
 </html>
+
+
